@@ -18,31 +18,27 @@ message on finalization. The page displays vault settlement as payment evidence.
 
 ## Deployment and browser signer
 
-Deploy with the paired `genlayer-consensus` CON-1042 change:
-[consensus PR #1922](https://github.com/genlayerlabs/genlayer-consensus/pull/1922).
-The selected public Bradbury instance is ConsensusMain
-`0x2E2766cbc3E5e61Ce93bBcdCBb3eAcB82082A019`, chain 4221,
-RPC `https://rpc.testnet-chain.genlayer.com`. This is the instance selected at
-epoch 2; it advanced to epoch 3 before rollout. The older Orbit book in
-`v0.6-rc-1` identifies a different deployment and must not be used.
+The faucet targets **Bradbury Phase 3**: ConsensusMain
+`0x0f4F0e05475723790E4a2ed0598370783C300926`, chain 4221,
+RPC `https://rpc.testnet-chain.genlayer.com`. The rollout is recorded in
+[consensus PR #2131](https://github.com/genlayerlabs/genlayer-consensus/pull/2131).
+Bradbury Phase 2 shares the chain ID, so the chain ID alone does not select the
+target; the client checks the vault's own consensus bindings before submitting.
 
 `src/deployment.json` contains public addresses and fee policy. The vault is
-`0x41604b0d7fA8B4b0F771E94b1cf79384C87cc12f`; the finalized working IC is
-`0x715bcfcBbD61B8540a798A235BBB6771b1c1CBd4`. The vault was funded with the
-authorized 2,500 GEN and has authorized this IC. A real answer paid **40 GEN only
-after finalization**, with wallet/global pending counters falling from 1 to 0.
-Smoke consensus ID:
-`0x67996b9bf7af997fd29336bc1b87fa0e8520fcd3394a949a63f3ae5d6dd71247`.
-The configuration now enables submissions. GitHub Pages permits deployments
-from `main` only; this PR must land before the prepared update is published.
+`0x29c47eF94a3B5951aDcb8832786E1Cf18C331a9D`; the finalized intelligent contract is
+`0x8EaBd26E999fD1c1B48c53DC28C9c3101247716A`. The vault holds 5,000 GEN and has
+authorized this contract. The shared client's preflight, admission read and
+submission simulation pass against these addresses; a live answer → finalization
+→ payout smoke test has not been run on Phase 3 yet. GitHub Pages publishes from
+`main` only.
 
-The previous deployment failures were caused by using Studio's older Python
-runtime dependency. The current source copies the dependency used by successful
-Bradbury deployments (`py-genlayer:babwp9…`, GenVM Manager v0.6.0-rc10).
-All 22 direct contract tests pass with that runtime. Studio currently rejects
-schema inspection for it, so the historical Studio result is not validation of
-the current source. See [fee measurements](docs/fee-calibration.md) for the
-controlled comparison and finalization evidence.
+The Phase 2 vault `0x41604b0d7fA8B4b0F771E94b1cf79384C87cc12f` is retired and empty.
+Phase 3 validators reject the runtime the Phase 2 contract used
+(`py-genlayer:babwp9…`); the deployed source uses `py-genlayer:kzybg95…` under a
+`# v0.4.0` header. `scripts/deploy-bradbury.mjs` is still pinned to the Phase 2
+SDK target and source hash and was not used for this deployment. See
+[fee measurements](docs/fee-calibration.md) for the Phase 2 calibration.
 
 The selected browser signer is `0x485E1588cf917a5db01018FA32D0BF0C8C5c1fFf`.
 Set the GitHub repository secret `TRIVIA_FAUCET_PRIVATE_KEY`; the Pages workflow
