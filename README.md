@@ -28,7 +28,7 @@ Saved request IDs are kept per network.
 | Network          | ConsensusMain                                | Vault                                        |
 | ---------------- | -------------------------------------------- | -------------------------------------------- |
 | Bradbury Phase 3 | `0x0f4F0e05475723790E4a2ed0598370783C300926` | `0x29c47eF94a3B5951aDcb8832786E1Cf18C331a9D` |
-| Clarke           | `0xa44222E0beDaB12329557499ae6E555b1c9D02ee` | not deployed                                 |
+| Clarke           | `0xa44222E0beDaB12329557499ae6E555b1c9D02ee` | `0x8b364D85A73985D5F6eFCC417929604fd189f7BE` |
 
 All of them are on chain 4221 behind `https://rpc.testnet-chain.genlayer.com`, so
 the chain ID alone does not select the target; the client checks the vault's own

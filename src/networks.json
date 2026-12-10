@@ -38,8 +38,8 @@
       "explorerUrl": "",
       "chainId": 4221,
       "rpcUrl": "https://rpc.testnet-chain.genlayer.com",
-      "vault": "",
-      "ghost": "",
+      "vault": "0x8b364D85A73985D5F6eFCC417929604fd189f7BE",
+      "ghost": "0x9A2350BBD1C07ae25Fe9610f9723656bB1143637",
       "consensusMain": "0xa44222E0beDaB12329557499ae6E555b1c9D02ee",
       "consensusData": "0x16Ef1E1EF400A7fE0e572445974b95DA17370de9",
       "feeManager": "0xd072dce2439d46C1F972810C6593D744c919b48a",
@@ -62,7 +62,7 @@
       },
       "transactionManager": "0xd0FC10616646899D7a469D8de0fffaD336D307BC",
       "admin": "0x485E1588cf917a5db01018FA32D0BF0C8C5c1fFf",
-      "enabled": false,
+      "enabled": true,
       "deploymentExecutionBudget": "2500000000000000000"
     }
   }
