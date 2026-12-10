@@ -1,6 +1,6 @@
 import { Wallet, formatEther, hexlify, randomBytes } from "ethers";
 import { createService } from "../shared/client.mjs";
-import deployment from "./deployment.json";
+import { network as deployment, networkId, isDefaultNetwork } from "./network";
 import { FaucetProvider } from "../shared/provider.mjs";
 
 // The operator explicitly uses a public, low-balance browser signer.
@@ -11,7 +11,7 @@ if (signer && signer.address.toLowerCase() !== deployment.admin.toLowerCase())
   throw new Error("Faucet signing key does not match the configured wallet");
 const service = createService({ provider, signer, config: deployment });
 let ready: Promise<void> | undefined;
-export const EXPLORER_URL = "https://explorer-bradbury.genlayer.com";
+export const EXPLORER_URL = deployment.explorerUrl;
 export interface Admission {
   dailyRemaining: number;
   userPending: number;
@@ -43,7 +43,10 @@ export interface SavedRequest {
   question: string;
   answer: string;
 }
-const STORAGE_KEY = "trivia-faucet-requests-v2";
+// Request IDs belong to one vault; the default network keeps the original key.
+const STORAGE_KEY = isDefaultNetwork
+  ? "trivia-faucet-requests-v2"
+  : `trivia-faucet-requests-v2:${networkId}`;
 
 export function isWriteReady() {
   return Boolean(

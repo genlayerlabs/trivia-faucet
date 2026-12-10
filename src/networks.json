@@ -1,0 +1,69 @@
+{
+  "default": "bradbury-phase-3",
+  "networks": {
+    "bradbury-phase-3": {
+      "label": "Bradbury Phase 3",
+      "explorerUrl": "https://explorer-bradbury.genlayer.com",
+      "chainId": 4221,
+      "rpcUrl": "https://rpc.testnet-chain.genlayer.com",
+      "vault": "0x29c47eF94a3B5951aDcb8832786E1Cf18C331a9D",
+      "ghost": "0x8EaBd26E999fD1c1B48c53DC28C9c3101247716A",
+      "consensusMain": "0x0f4F0e05475723790E4a2ed0598370783C300926",
+      "consensusData": "0x2247b85b7ca7fb1Fea990b4aFAB4328D9c597f28",
+      "feeManager": "0x8E8B6194020dB1CbEf9C6c9dcFeE8FfF1e5E33c3",
+      "messages": "0x6dE24De6299C81E4302D12a53191b204C8924c79",
+      "initialValidators": 5,
+      "maxRotations": 0,
+      "messageGasLimit": "5000000",
+      "messageMaxGasPrice": "500000000",
+      "feesDistribution": {
+        "leaderTimeunitsAllocation": 130,
+        "validatorTimeunitsAllocation": 230,
+        "appealRounds": 0,
+        "executionBudgetPerRound": "1000000000000000000",
+        "executionConsumed": 0,
+        "totalMessageFees": 0,
+        "rotations": [0],
+        "maxPriceGenPerTimeUnit": "2",
+        "storageFeeMaxGasPrice": "500000000",
+        "receiptFeeMaxGasPrice": "500000000"
+      },
+      "transactionManager": "0x0D0bb0B33A0A781385E148286B0F12F6C085942e",
+      "admin": "0x485E1588cf917a5db01018FA32D0BF0C8C5c1fFf",
+      "enabled": true,
+      "deploymentExecutionBudget": "2500000000000000000"
+    },
+    "clarke": {
+      "label": "Clarke",
+      "explorerUrl": "",
+      "chainId": 4221,
+      "rpcUrl": "https://rpc.testnet-chain.genlayer.com",
+      "vault": "0x8b364D85A73985D5F6eFCC417929604fd189f7BE",
+      "ghost": "0x9A2350BBD1C07ae25Fe9610f9723656bB1143637",
+      "consensusMain": "0xa44222E0beDaB12329557499ae6E555b1c9D02ee",
+      "consensusData": "0x16Ef1E1EF400A7fE0e572445974b95DA17370de9",
+      "feeManager": "0xd072dce2439d46C1F972810C6593D744c919b48a",
+      "messages": "0x9340438064e2B0479427629b7F4766896445E2C7",
+      "initialValidators": 5,
+      "maxRotations": 0,
+      "messageGasLimit": "5000000",
+      "messageMaxGasPrice": "500000000",
+      "feesDistribution": {
+        "leaderTimeunitsAllocation": 130,
+        "validatorTimeunitsAllocation": 230,
+        "appealRounds": 0,
+        "executionBudgetPerRound": "1000000000000000000",
+        "executionConsumed": 0,
+        "totalMessageFees": 0,
+        "rotations": [0],
+        "maxPriceGenPerTimeUnit": "2",
+        "storageFeeMaxGasPrice": "500000000",
+        "receiptFeeMaxGasPrice": "500000000"
+      },
+      "transactionManager": "0xd0FC10616646899D7a469D8de0fffaD336D307BC",
+      "admin": "0x485E1588cf917a5db01018FA32D0BF0C8C5c1fFf",
+      "enabled": true,
+      "deploymentExecutionBudget": "2500000000000000000"
+    }
+  }
+}
