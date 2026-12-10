@@ -71,6 +71,28 @@ to ignored `server/config.json`, fill the verified vault/ghost/fee policy, and s
 `FAUCET_ADMIN_PRIVATE_KEY` in ignored `.env.server`. They use the same submission
 client as the page.
 
+## Heartbeat
+
+`intelligent_contracts/heartbeat.py` is a deterministic liveness probe with no LLM or
+web call: one counter and `beat(value)`, which accepts only `counter + 1`.
+`scripts/heartbeat.py` deploys a fresh copy every hour and sends
+`beat(counter + 1)` to the newest one every five minutes, reading each outcome from
+the chain (stored status and `VoteRevealed` votes).
+
+```sh
+python3 scripts/heartbeat.py            # Clarke, CLI profile clarke-trivia, account vault-deployer
+python3 scripts/heartbeat.py --once     # one step, then exit
+python3 tests/direct/run.py             # contract tests on the deployed runtime
+```
+
+It needs a `genlayer` CLI network profile for the target instance and an account
+unlocked in the OS keychain; `--help` lists the options. The script installs its own
+CLI 0.40.3 under `~/.trivia-heartbeat` and runs it against a private copy of the CLI
+config, so the shell's active network and account are not changed. Each transaction
+holds a 0.05 GEN fee deposit until it finalizes; the measured net cost is about
+0.00003 GEN per transaction. State and the last error are in
+`~/.trivia-heartbeat/state.json`.
+
 ## Requests and recovery
 
 The page saves a random uint256 request ID before its first broadcast. Duplicate
