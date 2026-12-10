@@ -95,6 +95,20 @@ h1 {
   letter-spacing: 0.02em;
 }
 
+.network-select {
+  display: block;
+  border: 1px solid transparent;
+  font-family: inherit;
+  padding-right: 0.25rem;
+  cursor: pointer;
+}
+
+.network-select:hover,
+.network-select:focus-visible {
+  border-color: var(--primary);
+  outline: none;
+}
+
 .header-stats {
   display: flex;
   gap: 0.75rem;

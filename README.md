@@ -18,14 +18,26 @@ message on finalization. The page displays vault settlement as payment evidence.
 
 ## Deployment and browser signer
 
-The faucet targets **Bradbury Phase 3**: ConsensusMain
-`0x0f4F0e05475723790E4a2ed0598370783C300926`, chain 4221,
-RPC `https://rpc.testnet-chain.genlayer.com`. The rollout is recorded in
-[consensus PR #2131](https://github.com/genlayerlabs/genlayer-consensus/pull/2131).
-Bradbury Phase 2 shares the chain ID, so the chain ID alone does not select the
-target; the client checks the vault's own consensus bindings before submitting.
+`src/networks.json` lists every network the page can target, with its public
+addresses and fee policy. The network picker in the header shows them all; a
+network without a vault and intelligent contract is listed as not deployed and
+cannot be selected. The choice is kept in the browser and in the `?network=`
+query parameter, so `…/trivia-faucet/?network=clarke` links straight to a network.
+Saved request IDs are kept per network.
 
-`src/deployment.json` contains public addresses and fee policy. The vault is
+| Network          | ConsensusMain                                | Vault                                        |
+| ---------------- | -------------------------------------------- | -------------------------------------------- |
+| Bradbury Phase 3 | `0x0f4F0e05475723790E4a2ed0598370783C300926` | `0x29c47eF94a3B5951aDcb8832786E1Cf18C331a9D` |
+| Clarke           | `0xa44222E0beDaB12329557499ae6E555b1c9D02ee` | not deployed                                 |
+
+All of them are on chain 4221 behind `https://rpc.testnet-chain.genlayer.com`, so
+the chain ID alone does not select the target; the client checks the vault's own
+consensus bindings before submitting. To add a deployed network, fill its `vault`
+and `ghost`, set `enabled` to `true` and, when it has one, its `explorerUrl`.
+The Bradbury Phase 3 rollout is recorded in
+[consensus PR #2131](https://github.com/genlayerlabs/genlayer-consensus/pull/2131).
+
+On Bradbury Phase 3 the vault is
 `0x29c47eF94a3B5951aDcb8832786E1Cf18C331a9D`; the finalized intelligent contract is
 `0x8EaBd26E999fD1c1B48c53DC28C9c3101247716A`. The vault holds 5,000 GEN and has
 authorized this contract. The shared client's preflight, admission read and
@@ -40,7 +52,7 @@ Phase 3 validators reject the runtime the Phase 2 contract used
 SDK target and source hash and was not used for this deployment. See
 [fee measurements](docs/fee-calibration.md) for the Phase 2 calibration.
 
-The selected browser signer is `0x485E1588cf917a5db01018FA32D0BF0C8C5c1fFf`.
+The browser signer is `0x485E1588cf917a5db01018FA32D0BF0C8C5c1fFf` on every network.
 Set the GitHub repository secret `TRIVIA_FAUCET_PRIVATE_KEY`; the Pages workflow
 passes it to Vite as `VITE_TRIVIA_FAUCET_PRIVATE_KEY`. This deliberately makes the
 signing key available in the downloaded JavaScript, as requested by the operator.

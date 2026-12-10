@@ -18,9 +18,12 @@ if (!sourcePath || !journalPath)
 const submit = process.argv.includes("--submit");
 const statusOnly = process.argv.includes("--status");
 if (submit && statusOnly) throw new Error("Choose --submit or --status");
-const config = JSON.parse(
-  readFileSync(new URL("../src/deployment.json", import.meta.url)),
+const registry = JSON.parse(
+  readFileSync(new URL("../src/networks.json", import.meta.url)),
 );
+const config =
+  registry.networks[process.env.TRIVIA_NETWORK || registry.default];
+if (!config) throw new Error("TRIVIA_NETWORK is not in src/networks.json");
 const source = readFileSync(sourcePath);
 const sourceSha256 = createHash("sha256").update(source).digest("hex");
 const validated =

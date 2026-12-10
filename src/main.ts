@@ -12,6 +12,7 @@ import {
   type Admission,
 } from "./contract";
 import { getRandomQuestion } from "./questions";
+import { networkId, networkOptions, selectNetwork } from "./network";
 const $ = <T extends HTMLElement>(id: string) =>
   document.getElementById(id) as T;
 const input = $<HTMLInputElement>("input-address");
@@ -102,7 +103,7 @@ async function refresh() {
     for (const entry of entries) {
       const row = document.createElement("p");
       row.textContent = `${entry.item.question}: ${entry.state ? statusLabel(entry.state) : "Unable to refresh status; saved request retained"}. `;
-      if (entry.state?.txId) {
+      if (entry.state?.txId && EXPLORER_URL) {
         const link = document.createElement("a");
         link.textContent = "View transaction";
         link.href = `${EXPLORER_URL}/tx/${entry.state.txId}`;
@@ -134,6 +135,18 @@ async function refresh() {
     if (address && address !== selected) void refresh();
   }
 }
+const picker = $<HTMLSelectElement>("network-select");
+for (const option of networkOptions) {
+  const item = new Option(
+    option.deployed ? option.label : `${option.label} (not deployed)`,
+    option.id,
+    false,
+    option.id === networkId,
+  );
+  item.disabled = !option.deployed;
+  picker.add(item);
+}
+picker.onchange = () => selectNetwork(picker.value);
 $("btn-lookup").onclick = chooseAddress;
 input.onkeydown = (event) => {
   if (event.key === "Enter") chooseAddress();

@@ -49,9 +49,12 @@ await provider.send("hardhat_impersonateAccount", [mock.target]);
 await provider.send("hardhat_setBalance", [mock.target, "0x56bc75e2d63100000"]);
 const ghost = new JsonRpcSigner(provider, mock.target);
 const callback = new Contract(vault.target, artifact(vaultArtifact).abi, ghost);
-const config = JSON.parse(
-  readFileSync(new URL("../src/deployment.json", import.meta.url)),
+const registry = JSON.parse(
+  readFileSync(new URL("../src/networks.json", import.meta.url)),
 );
+const config =
+  registry.networks[process.env.TRIVIA_NETWORK || registry.default];
+if (!config) throw new Error("TRIVIA_NETWORK is not in src/networks.json");
 const gasLimit = BigInt(config.messageGasLimit);
 const amount = parseEther("50");
 const samples = [];
